@@ -6,20 +6,23 @@ spoken by the keys themselves. Deterministic, stdlib only, no network.
 
 import os
 
-# Final line, picked from 10 scored candidates (candidates.md): resentful
-# keys contrast the spare's fake-rock luxury with their bowl of loose
-# change, punchline on the single last word ("sofa"). 156 chars.
+# Final v2 line, picked from 12 scored candidates (candidates-v2.md):
+# the keys lock themselves in with the only responsible adult in the
+# house after three dated fire hazards, punchline on the final phrase
+# ("the smoke alarm"). 168 chars.
 LINE = (
-    "Your spare gets a fake rock, a garden view, and weekends off, while "
-    "we sleep in a bowl of loose change, so tonight we locked ourselves "
-    "in and took the sofa."
+    "You left the oven on Tuesday, a candle burning Wednesday, and the "
+    "iron on this morning, so we locked ourselves inside with the only "
+    "adult in the house, the smoke alarm."
 )
 
 
 def main() -> None:
+    # Gate: exactly one sentence, 1-200 UTF-8 chars, no newline, and no
+    # padding spaces that would waste the character budget.
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert LINE.endswith(".") and LINE.count(".") == 1, LINE
-    assert "\n" not in LINE
+    assert "\n" not in LINE and LINE == LINE.strip()
     try:
         os.makedirs("/output", exist_ok=True)
         out = "/output/entry.txt"
