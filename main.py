@@ -6,14 +6,14 @@ spoken by the keys themselves. Deterministic, stdlib only, no network.
 
 import os
 
-# Final v2 line, picked from 12 scored candidates (candidates-v2.md):
-# the keys lock themselves in with the only responsible adult in the
-# house after three dated fire hazards, punchline on the final phrase
-# ("the smoke alarm"). 168 chars.
+# Final v3 line, picked from 12 scored candidates (candidates-v3.md):
+# a genre change from v1/v2 — the keys as secret-keepers, locking
+# themselves in with the engagement ring until the owner stops
+# rehearsing the proposal on the dog. Punchline on the final phrase
+# ("on the dog"). 126 chars.
 LINE = (
-    "You left the oven on Tuesday, a candle burning Wednesday, and the "
-    "iron on this morning, so we locked ourselves inside with the only "
-    "adult in the house, the smoke alarm."
+    "We locked ourselves inside to guard the engagement ring in your "
+    "sock drawer until you stop rehearsing the proposal on the dog."
 )
 
 
@@ -22,6 +22,7 @@ def main() -> None:
     # padding spaces that would waste the character budget.
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert LINE.endswith(".") and LINE.count(".") == 1, LINE
+    assert "!" not in LINE and "?" not in LINE, LINE
     assert "\n" not in LINE and LINE == LINE.strip()
     try:
         os.makedirs("/output", exist_ok=True)
